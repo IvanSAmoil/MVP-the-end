@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>FRAME — stories worth watching</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="FRAME — home"><span class="brand-symbol" aria-hidden="true">▰</span> FRAME</a>
+    <nav class="main-nav" aria-label="Catalog sections">
+      <button class="nav-button" type="button" data-view="home" aria-current="page" data-i18n="navHome">Главная</button>
+      <button class="nav-button" type="button" data-view="series" aria-current="false" data-i18n="navSeries">Сериалы</button>
+      <button class="nav-button" type="button" data-view="films" aria-current="false" data-i18n="navFilms">Фильмы</button>
+      <button class="nav-button" type="button" data-view="saved" aria-current="false" data-i18n="navSaved">Мой список</button>
+      <button class="nav-button signup-button" id="register-open" type="button" data-i18n="navRegister">Регистрация</button>
+    </nav>
+    <div class="top-actions">
+      <div class="language-switch" role="group" aria-label="Language" data-i18n-aria="languageLabel">
+        <button class="language-button" type="button" data-language="ru" aria-pressed="true">RU</button>
+        <button class="language-button" type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+      <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input class="search" id="search" type="search" placeholder="Фильм, сериал, жанр" autocomplete="off" aria-label="Поиск по каталогу" data-i18n-placeholder="searchPlaceholder"></label>
+      <button class="profile" id="profile-open" type="button" aria-label="Профиль">А</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="hero-kicker"><span data-i18n="heroBrand">FRAME / FEATURED</span> · <span data-i18n="heroPremiere">EDITOR'S PICK</span></p>
+        <h1 id="hero-title">Интерстеллар</h1>
+        <div class="hero-meta"><span class="match" id="hero-match">98% совпадение</span><span id="hero-year">2014</span><span>12+</span><span id="hero-genre">Фантастика</span><span class="quality">4K</span></div>
+        <p class="hero-description" id="hero-description">Когда Земля становится всё менее пригодной для жизни, команда исследователей отправляется искать новый дом за пределами Солнечной системы.</p>
+        <div class="hero-buttons">
+          <button class="button primary" id="hero-watch" type="button"><span aria-hidden="true">▶</span> <span data-i18n="watchPreview">Смотреть превью</span></button>
+          <button class="button secondary" id="hero-details" type="button"><span aria-hidden="true">ⓘ</span> <span data-i18n="moreDetails">Подробнее</span></button>
+        </div>
+      </div>
+      <div class="hero-side-note">СЕЙЧАС В ТРЕНДЕ · НОВАЯ ИСТОРИЯ</div>
+    </section>
+
+    <section class="catalog" aria-label="Каталог">
+      <div class="category-bar" id="category-bar" role="group" aria-label="Жанры"></div>
+      <div id="catalog-sections" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="footer" data-i18n="footer">FRAME — демоверсия каталога. Здесь реальные фильмы; обложки — тематические иллюстрации, а не официальные постеры. Просмотр — беззвучное визуальное превью.</footer>
+
+  <dialog class="dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="detail-hero" id="detail-backdrop">
+      <button class="dialog-close" id="detail-close" type="button" aria-label="Close" data-i18n-aria="close">×</button>
+      <div class="detail-content"><p class="hero-kicker"><span id="detail-kicker">FRAME / TITLE</span></p><h2 class="detail-title" id="detail-title"></h2></div>
+    </div>
+    <p class="detail-description" id="detail-description"></p>
+    <div class="detail-info" id="detail-info"></div>
+    <div class="detail-actions">
+      <button class="button primary" id="detail-preview" type="button">▶ <span data-i18n="watchPreview">Смотреть превью</span></button>
+      <button class="button secondary" id="detail-save" type="button">＋ <span data-i18n="addToList">В мой список</span></button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="preview-dialog" aria-labelledby="preview-title">
+    <div class="preview-window" id="preview-window">
+      <span class="preview-caption" id="preview-title">VISUAL PREVIEW · MUTED</span>
+      <button class="preview-play" id="preview-toggle" type="button" aria-label="Play preview">▶</button>
+      <button class="dialog-close" id="preview-close" type="button" aria-label="Close">×</button>
+      <div class="preview-timeline" aria-label="Ход превью"><span id="preview-progress"></span></div>
+    </div>
+    <p class="preview-note" data-i18n="previewNote">Беззвучное визуальное превью. Для полного просмотра нужно подключить видеоматериал.</p>
+  </dialog>
+  <dialog class="dialog register-dialog" id="register-dialog" aria-labelledby="register-title">
+    <button class="dialog-close" id="register-close" type="button" aria-label="Close" data-i18n-aria="close">×</button>
+    <h2 id="register-title" data-i18n="registerTitle">Создать профиль</h2>
+    <p class="register-copy" data-i18n="registerCopy">Сохрани имя профиля в этом браузере.</p>
+    <form id="register-form">
+      <div class="register-field"><label for="register-name" data-i18n="nameLabel">Имя</label><input id="register-name" name="name" type="text" maxlength="30" autocomplete="nickname" required></div>
+      <div class="register-field"><label for="register-email" data-i18n="emailLabel">Электронная почта</label><input id="register-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="register-field"><label for="register-password" data-i18n="passwordLabel">Пароль (демо-проверка)</label><input id="register-password" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
+      <p class="register-note" data-i18n="registerNote">Это демонстрация: данные не отправляются на сервер, пароль не сохраняется. В профиле запоминается только имя.</p>
+      <p class="register-status" id="register-status" role="status" aria-live="polite"></p>
+      <div class="detail-actions"><button class="button red" type="submit" data-i18n="registerSubmit">Создать демо-профиль</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="assets/js/catalog.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</body>
+</html>

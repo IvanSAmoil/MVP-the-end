@@ -1,0 +1,9 @@
+{
+  "name": "frame-movie-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A bilingual movie and series catalog built with HTML, CSS, and JavaScript.",
+  "scripts": {
+    "dev": "python -m http.server 8000"
+  }
+}
